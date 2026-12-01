@@ -40,6 +40,10 @@
   border-radius: 0.4rem;
 }
 
+.carousel.is-loading .carousel__track {
+  animation-play-state: paused;
+}
+
 @keyframes carousel-scroll {
   to {
     transform: translateX(-50%);

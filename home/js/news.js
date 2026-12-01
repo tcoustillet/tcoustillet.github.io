@@ -24,7 +24,7 @@ function appendRich(node, text = "") {
   appendText(text.slice(last));
 }
 
-const SECONDS_PER_PHOTO = 5;
+const SECONDS_PER_PHOTO = 6;
 
 // One shared dialog that shows a photo at full size.
 let lightbox;
@@ -75,6 +75,7 @@ function openLightbox({ src, alt }) {
 function renderCarousel(photos) {
   const carousel = document.createElement("div");
   carousel.className = "carousel";
+  carousel.classList.add("is-loading");
   carousel.setAttribute("role", "region");
   carousel.setAttribute("aria-label", "News photos");
 
@@ -130,6 +131,15 @@ async function loadNews() {
     console.error("Could not load news:", error);
     container.textContent = "News could not be loaded.";
   }
+
+  const imgs = [...container.querySelectorAll(".carousel img")];
+  Promise.all(
+    imgs.map((i) =>
+      i.decode ? i.decode().catch(() => {}) : Promise.resolve(),
+    ),
+  ).then(() => {
+    container.querySelector(".carousel")?.classList.remove("is-loading");
+  });
 }
 
 loadNews();
