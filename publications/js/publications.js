@@ -50,6 +50,48 @@ function renderAuthors(authors) {
   return span;
 }
 
+// Appends text: [label](url) becomes a link, "\n" becomes a line break.
+function appendRich(node, text = "") {
+  const appendText = (str) => {
+    str.split("\n").forEach((line, i) => {
+      if (i > 0) node.append(document.createElement("br"));
+      node.append(line);
+    });
+  };
+  const pattern = /\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g;
+  let last = 0;
+  for (const m of text.matchAll(pattern)) {
+    appendText(text.slice(last, m.index));
+    const a = document.createElement("a");
+    a.href = m[2];
+    a.textContent = m[1];
+    a.target = "_blank";
+    a.rel = "noopener noreferrer";
+    node.append(a);
+    last = m.index + m[0].length;
+  }
+  appendText(text.slice(last));
+}
+
+function renderOverview(paragraphs, label = "Overview") {
+  const fold = document.createElement("details");
+  fold.className = "pub__fold";
+
+  const summary = document.createElement("summary");
+  summary.textContent = label;
+  fold.append(summary);
+
+  const body = document.createElement("div");
+  body.className = "pub__overview";
+  paragraphs.forEach((text) => {
+    const p = document.createElement("p");
+    appendRich(p, text);
+    body.append(p);
+  });
+  fold.append(body);
+  return fold;
+}
+
 function renderPublication(pub) {
   const li = document.createElement("li");
   li.className = "pub";
@@ -92,6 +134,10 @@ function renderPublication(pub) {
     buttons.append(renderCustomButton(btn, pub.title));
   });
   if (buttons.children.length) li.append(buttons);
+
+  if (pub.overview?.length) {
+    li.append(renderOverview(pub.overview, pub.overviewLabel));
+  }
 
   return li;
 }

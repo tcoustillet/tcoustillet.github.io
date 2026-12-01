@@ -149,12 +149,77 @@
   scale: 1.03;
 }
 
+/* Overview: folded by default, chevron points right then down */
+.pub__fold {
+  margin-top: 0.6rem;
+}
+
+.pub__fold > summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 500;
+  color: var(--color-strong);
+  cursor: pointer;
+  list-style: none;
+  transform-origin: left center;
+  transition:
+    scale 0.15s ease,
+    color 0.15s ease;
+}
+
+.pub__fold > summary::-webkit-details-marker {
+  display: none;
+}
+
+.pub__fold > summary::before {
+  content: "";
+  width: 0.45rem;
+  height: 0.45rem;
+  border-right: 2px solid var(--type-color);
+  border-bottom: 2px solid var(--type-color);
+  transform: rotate(-45deg);
+  transition: transform 0.15s ease;
+}
+
+.pub__fold[open] > summary::before {
+  transform: rotate(45deg);
+}
+
+.pub__fold > summary:hover,
+.pub__fold > summary:focus-visible {
+  color: var(--type-color);
+  scale: 1.06;
+}
+
+.pub__overview {
+  margin-top: 0.5rem;
+  font-size: 0.9em;
+}
+
+.pub__overview p {
+  margin: 0;
+}
+
+.pub__overview p + p {
+  margin-top: 0.7em;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .pub__btn {
     transition: none;
   }
   .pub__btn:hover,
   .pub__btn:focus-visible {
+    scale: 1;
+  }
+
+  .pub__fold > summary,
+  .pub__fold > summary::before {
+    transition: none;
+  }
+  .pub__fold > summary:hover,
+  .pub__fold > summary:focus-visible {
     scale: 1;
   }
 }

@@ -20,7 +20,11 @@
     "volume": "517",
     "pages": "154225",
     "pmid": "40571180",
-    "pdf": "../assets/pdfs/Coustillet2025.pdf"
+    "pdf": "../assets/pdfs/Coustillet2025.pdf",
+    "overviewLabel": "Brief Overview",
+    "overview": [
+      "This study introduces the Cost Outcome Pathway (COP) framework, an extension of the Adverse Outcome Pathway (AOP) framework designed to incorporate the socio-economic impacts of chemical exposures. Using text mining and graph theory, and taking neurodevelopmental toxicity as a case study, it explores how chemical-induced Intellectual Quotient (IQ) loss in children may contribute to an increased socio-economic burden at the national level. This work aims to support risk assessment and decision-making, and could be extended to other environmentally driven non-communicable diseases, such as cancers."
+    ]
   },
   {
     "type": "peer-reviewed",
@@ -59,7 +63,11 @@
     "volume": "6",
     "pages": "1285768",
     "pmid": "38523647",
-    "pdf": "../assets/pdfs/Jaylet2024.pdf"
+    "pdf": "../assets/pdfs/Jaylet2024.pdf",
+    "overviewLabel": "Brief Overview",
+    "overview": [
+      "This study maps the biological knowledge represented in the AOP-Wiki using bioinformatics tools, including Gene Ontology and DisGeNET, and classifies associated diseases according to the WHO ICD-11 classification. The results highlight an over-representation of AOPs related to diseases of the genitourinary system, neoplasms and developmental anomalies. In addition, AOP networks have been developed for three priority case studies (immunotoxicity and non-genotoxic carcinogenesis, endocrine and metabolic disruption, and developmental and adult neurotoxicity) to identify and prioritise knowledge gaps."
+    ]
   },
   {
     "type": "peer-reviewed",
@@ -78,7 +86,11 @@
     "volume": "177",
     "pages": "108017",
     "pmid": "37295163",
-    "pdf": "../assets/pdfs/Jaylet2023.pdf"
+    "pdf": "../assets/pdfs/Jaylet2023.pdf",
+    "overviewLabel": "Brief Overview",
+    "overview": [
+      "This study presents an updated version of AOP-helpFinder, a tool designed to support AOP development by identifying relevant biological associations in scientific literature. The updated tool automatically screens PubMed abstracts to extract stressor-event and event-event associations, using a new scoring system to prioritise findings and support weight-of-evidence assessment approaches. Additional visualisation features facilitate the interpretation of results and the identification of relevant knowledge for AOP development."
+    ]
   },
   {
     "type": "article",
@@ -128,7 +140,11 @@
     "volume": "165",
     "pages": "107323",
     "pmid": "35660951",
-    "pdf": "../assets/pdfs/Benoit2022.pdf"
+    "pdf": "../assets/pdfs/Benoit2022.pdf",
+    "overviewLabel": "Brief Overview",
+    "overview": [
+      "This study proposes a new Adverse Outcome Pathway (AOP) linking AhR activation to breast cancer-related death. Using bioinformatics tools, relevant biological events were identified and linked, including decreased apoptosis, inflammation, angiogenesis and tumour invasion. The resulting AOP was assessed using Bradford Hill criteria and OECD guidelines, showing strong overall confidence in the proposed toxicity pathway. This work highlights the potential role of environmental chemical exposure in breast cancer progression."
+    ]
   },
   {
     "type": "patent",
